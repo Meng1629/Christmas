@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas Snow Day</title>
+<meta name="claude:search" content="A scroll-driven Christmas website with an animated opening, a flying Santa sleigh, a winter village, a countdown, greeting card maker, advent calendar, piano and guitar, mini games, a wish tree, a snow globe and a Secret Santa name picker. Cute candy-colour night-sky style, also known as a Christmas microsite or holiday countdown page.">
+<meta name="description" content="A scroll-powered Christmas site with a live countdown, a card maker and wishes you can copy.">
+<script>(function(){var c='js';if(!/nointro/.test(location.search))c+=' locked';document.documentElement.className=c})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@500;600;700&family=Inter:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Snow Day</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#top" data-s="top">Scene</a>
+    <a href="#countdown" data-s="countdown">Countdown</a>
+    <a href="#card" data-s="card">Card</a>
+    <a href="#wishes" data-s="wishes">Wishes</a>
+    <a href="#advent" data-s="advent">Advent</a>
+    <a href="#music" data-s="music">Music</a>
+    <a href="#games" data-s="games">Games</a>
+    <a href="#wishtree" data-s="wishtree">Tree</a>
+    <a href="#globe" data-s="globe">Globe</a>
+    <a href="#secret" data-s="secret">Santa</a>
+    <a href="#charquiz" data-s="charquiz">Quiz</a>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="snd" type="button" aria-pressed="false" aria-label="Turn music on">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><g class="wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></g></svg>
+    </button>
+    <button class="pill" id="fxBtn" type="button" aria-expanded="false" aria-controls="fx">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Effects</span>
+    </button>
+  </div>
+  <div class="pbar" id="pbar"></div>
+</header>
+
+<aside class="fx" id="fx" aria-label="Effects panel" aria-hidden="true">
+  <div class="fx-head"><h2>Effects</h2><button class="icon sm" id="fxClose" type="button" aria-label="Close effects panel">×</button></div>
+  <p class="fx-sub">Turn each effect on or off. Your choices are remembered on this device.</p>
+  <div class="row"><span id="l-snow">Falling snow</span><button type="button" role="switch" class="sw" data-fx="snow" aria-labelledby="l-snow" aria-checked="true"></button></div>
+  <div class="row"><span id="l-stars">Twinkling sparkles</span><button type="button" role="switch" class="sw" data-fx="stars" aria-labelledby="l-stars" aria-checked="true"></button></div>
+  <div class="row"><span id="l-lights">Tree lights</span><button type="button" role="switch" class="sw" data-fx="lights" aria-labelledby="l-lights" aria-checked="true"></button></div>
+  <div class="row"><span id="l-party">Confetti and fireworks</span><button type="button" role="switch" class="sw" data-fx="party" aria-labelledby="l-party" aria-checked="true"></button></div>
+  <div class="row"><span id="l-pan">Camera pan on scroll</span><button type="button" role="switch" class="sw" data-fx="pan" aria-labelledby="l-pan" aria-checked="true"></button></div>
+  <div class="row"><span id="l-tilt">Card tilt on hover</span><button type="button" role="switch" class="sw" data-fx="tilt" aria-labelledby="l-tilt" aria-checked="true"></button></div>
+  <div class="row"><span id="l-bg">Background that follows you</span><button type="button" role="switch" class="sw" data-fx="bg" aria-labelledby="l-bg" aria-checked="true"></button></div>
+  <div class="row"><span id="l-trail">Cursor glow and sparkles</span><button type="button" role="switch" class="sw" data-fx="trail" aria-labelledby="l-trail" aria-checked="true"></button></div>
+  <div class="row"><span id="l-parallax">Scene follows the pointer</span><button type="button" role="switch" class="sw" data-fx="parallax" aria-labelledby="l-parallax" aria-checked="true"></button></div>
+  <div class="row"><span id="l-surprise">Surprise shooting stars</span><button type="button" role="switch" class="sw" data-fx="surprise" aria-labelledby="l-surprise" aria-checked="true"></button></div>
+  <div class="row"><span id="l-garland">Light garland</span><button type="button" role="switch" class="sw" data-fx="garland" aria-labelledby="l-garland" aria-checked="true"></button></div>
+  <div class="row"><span id="l-jingle">Bell sound while scrolling</span><button type="button" role="switch" class="sw" data-fx="jingle" aria-labelledby="l-jingle" aria-checked="false"></button></div>
+  <div class="row"><span id="l-music">Music</span><button type="button" role="switch" class="sw" id="musicSw" aria-labelledby="l-music" aria-checked="false"></button></div>
+  <div class="row col"><label for="r-snow">Snow amount</label><div class="rng"><input id="r-snow" type="range" min="0" max="2" step="0.1" data-fxr="snowAmt"><output for="r-snow"></output></div></div>
+  <div class="row col"><label for="r-speed">Animation speed</label><div class="rng"><input id="r-speed" type="range" min="0" max="2" step="0.1" data-fxr="speed"><output for="r-speed"></output></div></div>
+  <button type="button" class="btn ghost" id="fxReset">Reset to defaults</button>
+</aside>
+
+<div class="garland" id="garland" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fxcv" aria-hidden="true"></canvas>
+<canvas id="pointer" aria-hidden="true"></canvas>
+<div class="greet" id="greet" role="status" aria-live="polite"></div>
+<button class="treeprog" id="treeprog" type="button" aria-label="Back to top. This tree lights up as you scroll.">
+  <svg viewBox="0 0 60 80" aria-hidden="true">
+    <polygon class="tstar" points="30,1 32.4,6.6 38.5,7 33.8,11 35.3,17 30,13.8 24.7,17 26.2,11 21.5,7 27.6,6.6"/>
+    <polygon points="30,14 49,40 11,40" fill="#2fb98a"/><polygon points="30,26 53,56 7,56" fill="#39c58f"/><polygon points="30,40 57,71 3,71" fill="#2fb98a"/>
+    <rect x="26" y="71" width="8" height="7" rx="2" fill="#b0794a"/>
+    <circle class="tb" cx="30" cy="30" r="2.8"/><circle class="tb" cx="23" cy="44" r="2.8"/><circle class="tb" cx="37" cy="46" r="2.8"/><circle class="tb" cx="16" cy="58" r="2.8"/><circle class="tb" cx="30" cy="58" r="2.8"/><circle class="tb" cx="44" cy="58" r="2.8"/><circle class="tb" cx="10" cy="68" r="2.8"/><circle class="tb" cx="50" cy="68" r="2.8"/>
+  </svg>
+</button>
+
+<!-- Scroll-driven scene -->
+<div class="track" id="top">
+  <div class="stage">
+    <canvas id="c" aria-label="A cute snowy night that builds as you scroll: a snowman waves, a Christmas tree lights up, gifts drop in and a sleigh zooms across the sky."></canvas>
+    <div class="caps" id="caps">
+      <article class="cap on" style="--accent:#ffd45e"><p class="k">24 December</p><h2>Snow day!</h2><p>The stars are out and the snow is falling. Keep scrolling, something fun is about to happen.</p></article>
+      <article class="cap" style="--accent:#7cc8ff"><p class="k">Chapter 2</p><h2>Hello, snowman!</h2><p>He pops up, puts on a hat and waves at you.</p></article>
+      <article class="cap" style="--accent:#5fe0b7"><p class="k">Chapter 3</p><h2>Light up the tree</h2><p>Baubles bounce on and the lights twinkle awake.</p></article>
+      <article class="cap" style="--accent:#ff9fc0"><p class="k">Chapter 4</p><h2>Surprise!</h2><p>Gifts drop in while a sleigh zooms across the sky.</p></article>
+      <article class="cap finale">
+        <h2 id="fin">Merry Christmas</h2>
+        <p>Wishing you cozy nights, big smiles and lots of snow.</p>
+        <a class="btn cta" href="#card">Make your own card</a>
+      </article>
+    </div>
+    <nav class="dots" id="dots" aria-label="Chapters"></nav>
+    <div class="hint" id="hint">Scroll<i>↓</i></div>
+    <div class="prog" id="prog"></div>
+  </div>
+</div>
+<div class="snowline" aria-hidden="true"></div>
+
+<main>
+  <!-- Countdown -->
+  <section id="countdown" class="sec">
+    <div class="blob b1" data-par="0.15" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Countdown</p>
+      <h2 class="rv" style="--d:60ms">Time until Christmas</h2>
+      <p class="lead rv" style="--d:120ms" id="cdMsg">Counting down to December 25.</p>
+      <div class="tiles">
+        <div class="tile rv" style="--d:0ms"><b id="cdD">0</b><span>Days</span></div>
+        <div class="tile rv" style="--d:90ms"><b id="cdH">00</b><span>Hours</span></div>
+        <div class="tile rv" style="--d:180ms"><b id="cdM">00</b><span>Minutes</span></div>
+        <div class="tile rv" style="--d:270ms"><b id="cdS">00</b><span>Seconds</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Card maker -->
+  <section id="card" class="sec">
+    <div class="blob b2" data-par="0.2" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Card maker</p>
+      <h2 class="rv" data-burst style="--d:60ms">Make a card for someone</h2>
+      <p class="lead rv" style="--d:120ms">Type a name, pick a message and a color. Add a photo if you like, then save it as a picture or share it.</p>
+      <div class="maker">
+        <form class="glass form rv" id="cardForm" autocomplete="off" onsubmit="return false">
+          <div class="field"><label for="to">Who is it for?</label><input id="to" type="text" maxlength="24" placeholder="Mia"></div>
+          <div class="field"><label for="from">Who is it from?</label><input id="from" type="text" maxlength="24" placeholder="Your name"></div>
+          <div class="field"><label for="msgSel">Message</label>
+            <select id="msgSel">
+              <option value="0">Snow, soft lights and favorite people</option>
+              <option value="1">Warm cocoa on a cold day</option>
+              <option value="2">Big smiles and a little magic</option>
+              <option value="3">Thank you for this year</option>
+              <option value="4">Santa and the leftovers</option>
+              <option value="c">Write my own</option>
+            </select>
+          </div>
+          <div class="field" id="customWrap" hidden><label for="msgCustom">Your message</label><textarea id="msgCustom" rows="3" maxlength="150" placeholder="Write up to 150 characters"></textarea></div>
+          <fieldset class="field themes"><legend>Color</legend>
+            <label class="sw-c"><input type="radio" name="theme" value="candy" checked><span style="--a:#ff5d8f;--b:#6b4fc2"></span><em>Candy</em></label>
+            <label class="sw-c"><input type="radio" name="theme" value="mint"><span style="--a:#2fd0a0;--b:#2b63c8"></span><em>Mint</em></label>
+            <label class="sw-c"><input type="radio" name="theme" value="gold"><span style="--a:#ffd45e;--b:#ff8f6b"></span><em>Gold</em></label>
+          </fieldset>
+          <div class="field"><label for="cardPhoto">Add a photo (optional)</label>
+            <div class="photoPick">
+              <input id="cardPhoto" type="file" accept="image/*">
+              <div class="photoPrev" id="photoPrev" hidden>
+                <img id="photoPrevImg" alt="Your uploaded photo">
+                <button class="photoX" type="button" id="photoClear" aria-label="Remove photo">&times;</button>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button" id="dl">Save as picture</button>
+            <button class="btn ghost" type="button" id="shNative" hidden>Share</button>
+          </div>
+          <p class="linknote">Share sends a link that opens with an animated greeting with your friend's name on it.</p>
+        </form>
+        <div class="preview rv" style="--d:120ms"><canvas id="cardCv" width="1080" height="1350" aria-label="Live preview of your Christmas card"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wishes -->
+  <section id="wishes" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Wishes</p>
+      <h2 class="rv" data-burst style="--d:60ms">Words you can send</h2>
+      <p class="lead rv" style="--d:120ms">Copy a wish for a message, or send it to the card maker.</p>
+      <div class="chips rv" id="wishChips" role="group" aria-label="Filter wishes" style="--d:160ms">
+        <button type="button" class="chip on" data-f="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-f="family" aria-pressed="false">Family</button>
+        <button type="button" class="chip" data-f="friends" aria-pressed="false">Friends</button>
+        <button type="button" class="chip" data-f="funny" aria-pressed="false">Funny</button>
+      </div>
+      <div class="grid" id="wishGrid"></div>
+      <div class="more-wrap"><button type="button" class="btn ghost" id="wishMore" hidden>See more wishes</button></div>
+    </div>
+  </section>
+
+  <!-- Advent calendar -->
+  <section id="advent" class="sec">
+    <div class="blob b1" data-par="0.12" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Advent calendar</p>
+      <h2 class="rv" data-burst style="--d:60ms">25 little doors</h2>
+      <p class="lead rv" style="--d:120ms">Open one door a day in December. Each one holds a small, kind thing to do.</p>
+      <div class="adv-bar rv" style="--d:160ms"><span id="advStat"></span><button class="btn ghost" id="advPrev" type="button" aria-pressed="false">Preview all doors</button></div>
+      <div class="advent" id="advGrid"></div>
+      <div class="more-wrap"><button type="button" class="btn ghost" id="advMore" hidden>See more days</button></div>
+    </div>
+  </section>
+
+  <!-- Music: piano + guitar -->
+  <section id="music" class="sec">
+    <div class="blob b2" data-par="0.15" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Play music</p>
+      <h2 class="rv" data-burst style="--d:60ms">Piano and guitar</h2>
+      <p class="lead rv" style="--d:120ms">Play with the mouse, your finger or the computer keyboard. Press <b>Follow the lights</b> to learn We Wish You a Merry Christmas on the piano.</p>
+
+      <div class="glass inst rv" id="pianoCard">
+        <div class="inst-head"><h3>Piano</h3>
+          <div class="btns">
+            <button class="btn" id="pGuide" type="button">Follow the lights</button>
+            <button class="btn ghost" id="pAuto" type="button">Hear the song</button>
+            <button class="btn ghost" id="pBand" type="button">Play with guitar</button>
+            <button class="btn ghost" id="pStop" type="button">Stop</button>
+          </div>
+        </div>
+        <p class="hintline" id="pMsg" aria-live="polite">Press a key to play. The computer keys A to ' play the piano keys from C4 up.</p>
+        <div class="sheet" id="pSheet" aria-label="Notes of the song"></div>
+        <div class="piano-wrap"><div class="piano" id="piano" role="group" aria-label="Piano keyboard"></div></div>
+      </div>
+
+      <div class="glass inst rv" id="guitarCard" style="--d:100ms">
+        <div class="inst-head"><h3>Guitar</h3>
+          <div class="btns">
+            <button class="btn ghost" id="gAuto" type="button">Strum along</button>
+            <button class="btn ghost" id="gStop" type="button">Stop</button>
+          </div>
+        </div>
+        <div class="chords" id="chords" role="group" aria-label="Choose a chord"></div>
+        <div class="neck" id="neck" tabindex="0" role="group" aria-label="Guitar strings. Drag across the strings to strum, press 1 to 6 to pluck a string, or Arrow Down and Arrow Up to strum."></div>
+        <p class="hintline">Pick a chord, then drag across the strings to strum. Keys 1 to 6 pluck single strings while the strings are focused. The number at the right shows the fret.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section id="games" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Play games</p>
+      <h2 class="rv" data-burst style="--d:60ms">Christmas arcade</h2>
+      <p class="lead rv" style="--d:120ms">Eight quick games. Your best scores are saved on this device.</p>
+      <div class="glass selfie rv" id="selfieCard" style="--d:80ms">
+        <h3>Take a Christmas selfie</h3>
+        <p class="hintline">Optional and just for fun. Nothing leaves your device unless you choose to save it.</p>
+        <div class="selfie-filters" id="selfieFilters" role="group" aria-label="Choose a cute filter">
+          <button type="button" class="fchip" data-f="none">😊 None</button>
+          <button type="button" class="fchip on" data-f="hat">🎅 Santa hat</button>
+          <button type="button" class="fchip" data-f="deer">🦌 Reindeer</button>
+          <button type="button" class="fchip" data-f="elf">🧝 Elf</button>
+          <button type="button" class="fchip" data-f="cat">🐱 Kitty</button>
+          <button type="button" class="fchip" data-f="bunny">🐰 Bunny</button>
+          <button type="button" class="fchip" data-f="sparkle">✨ Sparkle</button>
+          <button type="button" class="fchip" data-f="crown">❄️ Snow crown</button>
+          <button type="button" class="fchip" data-f="ginger">🍪 Gingerbread</button>
+          <button type="button" class="fchip" data-f="penguin">🐧 Penguin</button>
+          <button type="button" class="fchip" data-f="santa">🎄 Santa</button>
+        </div>
+        <div class="selfie-stage" id="selfieStage">
+          <video id="selfieVideo" playsinline muted hidden></video>
+          <canvas id="selfieCv" width="480" height="480" hidden></canvas>
+          <img id="selfieShot" alt="Your Christmas selfie" hidden>
+          <div class="selfie-idle" id="selfieIdle">
+            <p>Your browser will ask to use your camera. You will see yourself on screen before anything is taken, and you can cancel any time.</p>
+            <button class="btn" id="selfieStart" type="button">Turn on camera</button>
+          </div>
+        </div>
+        <div class="selfie-actions" id="selfieActions" hidden>
+          <button class="btn" id="selfieSnap" type="button">Take photo</button>
+          <button class="btn ghost" id="selfieStop" type="button">Turn off camera</button>
+        </div>
+        <div class="selfie-actions" id="selfieDone" hidden>
+          <button class="btn" id="selfieSave" type="button">Save to my device</button>
+          <button class="btn ghost" id="selfieShare" type="button" hidden>Share photo</button>
+          <button class="btn ghost" id="selfieRetake" type="button">Retake</button>
+        </div>
+        <p class="hintline" id="selfieMsg" aria-live="polite"></p>
+      </div>
+
+      <div class="chips rv" id="gameTabs" role="group" aria-label="Choose a game" style="--d:160ms">
+        <button type="button" class="chip on" data-g="catch" aria-pressed="true">Catch the gifts</button>
+        <button type="button" class="chip" data-g="memory" aria-pressed="false">Memory match</button>
+        <button type="button" class="chip" data-g="simon" aria-pressed="false">Light sequence</button>
+        <button type="button" class="chip" data-g="flap" aria-pressed="false">Santa flight</button>
+        <button type="button" class="chip" data-g="pop" aria-pressed="false">Snowman pop</button>
+        <button type="button" class="chip" data-g="quiz" aria-pressed="false">Christmas quiz</button>
+        <button type="button" class="chip" data-g="stack" aria-pressed="false">Gift stacker</button>
+        <button type="button" class="chip" data-g="dash" aria-pressed="false">Sleigh dash</button>
+      </div>
+
+      <div class="glass game rv" id="g1">
+        <div class="gstats"><span>Score <b id="cgScore">0</b></span><span>Lives <b id="cgLives">3</b></span><span>Time <b id="cgTime">45</b></span><span>Best <b id="cgBest">0</b></span></div>
+        <div class="cwrap">
+          <canvas id="cgCv" width="640" height="420" aria-label="Catch the gifts game board"></canvas>
+          <div class="cover" id="cgOver"><h3 id="cgTitle">Catch the gifts</h3><p id="cgText">Move the red sack to catch gifts and golden stars. Dodge the coal. You have 3 lives and 45 seconds.</p><button class="btn" id="cgStart" type="button">Start</button></div>
+        </div>
+        <p class="hintline">Move the mouse or drag your finger over the board. On a keyboard use the left and right arrow keys.</p>
+      </div>
+
+      <div class="glass game" id="g2" hidden>
+        <div class="gstats"><span>Moves <b id="memMoves">0</b></span><span>Seconds <b id="memTime">0</b></span><span>Best moves <b id="memBest">-</b></span></div>
+        <div class="mgrid" id="memGrid"></div>
+        <div class="gfoot"><p class="hintline" id="memMsg" aria-live="polite">Find all six pairs.</p><button class="btn ghost" id="memNew" type="button">New game</button></div>
+      </div>
+
+      <div class="glass game" id="g3" hidden>
+        <div class="gstats"><span>Round <b id="simRound">0</b></span><span>Best round <b id="simBest">0</b></span></div>
+        <div class="simpad" id="simPad" role="group" aria-label="Four colored lights">
+          <button type="button" class="pad p1" aria-label="Light 1, pink"></button>
+          <button type="button" class="pad p2" aria-label="Light 2, yellow"></button>
+          <button type="button" class="pad p3" aria-label="Light 3, green"></button>
+          <button type="button" class="pad p4" aria-label="Light 4, blue"></button>
+        </div>
+        <div class="gfoot"><p class="hintline" id="simMsg" aria-live="polite">Watch the lights, then repeat them in the same order. Keys 1 to 4 also work.</p><button class="btn" id="simStart" type="button">Start</button></div>
+      </div>
+
+      <div class="glass game" id="g4" hidden>
+        <div class="gstats"><span>Score <b id="fgScore">0</b></span><span>Best <b id="fgBest">0</b></span></div>
+        <div class="cwrap">
+          <canvas id="fgCv" width="640" height="420" aria-label="Santa flight game board"></canvas>
+          <div class="cover" id="fgOver"><h3 id="fgTitle">Santa flight</h3><p id="fgText">Tap, click or press Space to flap. Fly through the chimneys without touching them.</p><button class="btn" id="fgStart" type="button">Start</button></div>
+        </div>
+        <p class="hintline">Tap the board, click, or press Space or the up arrow to make Santa's sleigh fly up.</p>
+      </div>
+
+      <div class="glass game" id="g5" hidden>
+        <div class="gstats"><span>Score <b id="pgScore">0</b></span><span>Time <b id="pgTime">30</b></span><span>Best <b id="pgBest">0</b></span></div>
+        <div class="cwrap">
+          <div class="pgrid" id="pgGrid" role="group" aria-label="Nine snow holes"></div>
+          <div class="cover" id="pgOver"><h3 id="pgTitle">Snowman pop</h3><p id="pgText">Tap the snowmen when they pop up. Do not tap the coal! You have 30 seconds.</p><button class="btn" id="pgStart" type="button">Start</button></div>
+        </div>
+        <p class="hintline">Each snowman is worth 1 point. Coal takes away 2 points.</p>
+      </div>
+
+      <div class="glass game" id="g6" hidden>
+        <div class="gstats"><span id="qzCount"></span><span>Score <b id="qzScore">0</b></span><span>Best <b id="qzBest">0</b></span></div>
+        <div class="quiz" id="qzBox" aria-live="polite"></div>
+      </div>
+
+      <div class="glass game" id="g7" hidden>
+        <div class="gstats"><span>Stacked <b id="skScore">0</b></span><span>Best <b id="skBest">0</b></span></div>
+        <div class="cwrap">
+          <canvas id="skCv" width="640" height="420" aria-label="Gift stacker game board"></canvas>
+          <div class="cover" id="skOver"><h3 id="skTitle">Gift stacker</h3><p id="skText">Tap, click or press Space to drop the box. Line it up with the one below to keep the tower growing.</p><button class="btn" id="skStart" type="button">Start</button></div>
+        </div>
+        <p class="hintline">Each box that lines up keeps its full width. A box that overhangs gets trimmed, and the tower ends if it misses completely.</p>
+      </div>
+
+      <div class="glass game" id="g8" hidden>
+        <div class="gstats"><span>Score <b id="dgScore">0</b></span><span>Lives <b id="dgLives">3</b></span><span>Best <b id="dgBest">0</b></span></div>
+        <div class="cwrap">
+          <canvas id="dgCv" width="640" height="420" aria-label="Sleigh dash game board"></canvas>
+          <div class="cover" id="dgOver"><h3 id="dgTitle">Sleigh dash</h3><p id="dgText">Move the sleigh between lanes to collect gifts and dodge the snowmen. You have 3 lives.</p><button class="btn" id="dgStart" type="button">Start</button></div>
+        </div>
+        <p class="hintline">Tap the left or right side of the board, or use the left and right arrow keys, to change lanes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <!-- Wish tree -->
+  <section id="wishtree" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Wish tree</p>
+      <h2 class="rv" style="--d:60ms">Hang a wish on the tree</h2>
+      <p class="lead rv" style="--d:120ms">Write a wish and it drops onto the tree as a glowing ornament. Tap any ornament to read it. Wishes stay in this browser.</p>
+      <div class="wt rv" style="--d:160ms">
+        <div class="wt-stage glass" id="wtStage">
+          <svg viewBox="0 0 400 460" class="wt-svg" aria-hidden="true">
+            <rect x="178" y="408" width="44" height="42" rx="6" fill="#a86a3c" stroke="#2a1f63" stroke-width="4"/>
+            <path d="M200 40 L330 190 H70Z" fill="#2fb27d" stroke="#2a1f63" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M200 120 L355 300 H45Z" fill="#35c48a" stroke="#2a1f63" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M200 210 L380 415 H20Z" fill="#2fb27d" stroke="#2a1f63" stroke-width="4" stroke-linejoin="round"/>
+            <path class="wt-star" d="M200 4 l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffd45e" stroke="#2a1f63" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <div class="wt-orns" id="wtOrns"></div>
+          <div class="wt-bubble" id="wtBubble" role="status" aria-live="polite" hidden></div>
+        </div>
+        <form class="form glass wt-form" id="wtForm" autocomplete="off">
+          <div class="field"><label for="wtText">Your wish</label><input type="text" id="wtText" maxlength="60" placeholder="I wish for..." required></div>
+          <fieldset class="field"><legend>Ornament colour</legend>
+            <div class="wt-cols" id="wtCols" role="radiogroup" aria-label="Ornament colour"></div>
+          </fieldset>
+          <div class="btns"><button class="btn" type="submit">Hang it on the tree</button><button class="btn ghost" type="button" id="wtClear">Clear tree</button></div>
+          <p class="wt-count" id="wtCount"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Snow globe -->
+  <section id="globe" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Snow globe</p>
+      <h2 class="rv" style="--d:60ms">Shake the snow globe</h2>
+      <p class="lead rv" style="--d:120ms">Move your mouse or finger across the glass to stir the snow, or press the button to shake it. On a phone you can shake the device.</p>
+      <div class="gl rv" style="--d:160ms">
+        <canvas id="globeCv" width="440" height="470" aria-label="A snow globe with a little house and trees"></canvas>
+        <button class="btn" type="button" id="shakeBtn">Shake it</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secret Santa -->
+  <section id="secret" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Secret Santa</p>
+      <h2 class="rv" style="--d:60ms">Draw names for Secret Santa</h2>
+      <p class="lead rv" style="--d:120ms">Add everyone's name, one per line. Each person taps their own card to see who they give a gift to. Nobody gets themselves.</p>
+      <div class="ss rv" style="--d:160ms">
+        <form class="form glass ss-form" id="ssForm" autocomplete="off">
+          <div class="field"><label for="ssNames">Names (3 to 20, one per line). Replace these with your own.</label><textarea id="ssNames" rows="7" placeholder="One name per line">Anna&#10;Ben&#10;Chai&#10;Dao&#10;Em</textarea></div>
+          <div class="btns"><button class="btn" type="submit">Draw names</button><button class="btn ghost" type="button" id="ssAgain">Draw again</button></div>
+          <p class="ss-msg" id="ssMsg" role="status"></p>
+        </form>
+        <div class="ss-grid" id="ssGrid" aria-live="polite"><p class="ss-empty" id="ssEmpty">🎁 Draw names and each person's card appears here, ready to tap and reveal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Which Christmas character are you -->
+  <section id="charquiz" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Just for fun</p>
+      <h2 class="rv" style="--d:60ms">Which Christmas character are you?</h2>
+      <p class="lead rv" style="--d:120ms">Answer six quick questions and find out. Nothing is saved except your result, on this device.</p>
+      <div class="glass char rv" id="charCard" style="--d:160ms">
+        <div id="charBox" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facts" class="sec">
+    <div class="wrap">
+      <p class="eyebrow rv">Good to know</p>
+      <h2 class="rv" style="--d:60ms">Three Christmas facts</h2>
+      <div class="facts">
+        <article class="glass fact tilt rv" style="--d:0ms"><b class="big"><span data-count="1500" data-suf="s">1500s</span></b><p>Decorated fir trees became a Christmas custom in Germany.</p></article>
+        <article class="glass fact tilt rv" style="--d:100ms"><b class="big"><span data-count="1857">1857</span></b><p>Jingle Bells was published under the title One Horse Open Sleigh.</p></article>
+        <article class="glass fact tilt rv" style="--d:200ms"><b class="big"><span data-count="300" data-suf="s">300s</span></b><p>By then, December 25 was being celebrated as Christmas in Rome.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="marq" aria-hidden="true"><div><span>Merry Christmas</span><i></i><span>Happy Holidays</span><i></i><span>Joy to the world</span><i></i><span>Merry Christmas</span><i></i><span>Happy Holidays</span><i></i><span>Joy to the world</span><i></i></div><div><span>Merry Christmas</span><i></i><span>Happy Holidays</span><i></i><span>Joy to the world</span><i></i><span>Merry Christmas</span><i></i><span>Happy Holidays</span><i></i><span>Joy to the world</span><i></i></div></div>
+  <div class="wrap foot-row"><p>Made with snow and sparkles.<span id="visitCount" class="visitcount" aria-live="polite" hidden></span></p><div class="foot-btns"><button type="button" class="btn ghost" id="replay">Replay the opening</button><a href="#top" class="btn ghost">Back to the scene</a></div></div>
+</footer>
+
+<!-- Camera opening -->
+<div class="cam" id="cam" aria-hidden="true">
+  <div class="cam-stage" id="camStage">
+    <div class="cam-l" data-d="0.12"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="cgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0830"/><stop offset=".6" stop-color="#2b1f6e"/><stop offset="1" stop-color="#6a4fb8"/></linearGradient></defs><rect width="1600" height="900" fill="url(#cgS)"/><circle cx="0" cy="0" r="1.0" fill="#fff" opacity="0.40"/><circle cx="337" cy="151" r="1.7" fill="#fff" opacity="0.52"/><circle cx="674" cy="302" r="2.4" fill="#fff" opacity="0.64"/><circle cx="1011" cy="453" r="1.0" fill="#fff" opacity="0.76"/><circle cx="1348" cy="84" r="1.7" fill="#fff" opacity="0.88"/><circle cx="85" cy="235" r="2.4" fill="#fff" opacity="0.40"/><circle cx="422" cy="386" r="1.0" fill="#fff" opacity="0.52"/><circle cx="759" cy="17" r="1.7" fill="#fff" opacity="0.64"/><circle cx="1096" cy="168" r="2.4" fill="#fff" opacity="0.76"/><circle cx="1433" cy="319" r="1.0" fill="#fff" opacity="0.88"/><circle cx="170" cy="470" r="1.7" fill="#fff" opacity="0.40"/><circle cx="507" cy="101" r="2.4" fill="#fff" opacity="0.52"/><circle cx="844" cy="252" r="1.0" fill="#fff" opacity="0.64"/><circle cx="1181" cy="403" r="1.7" fill="#fff" opacity="0.76"/><circle cx="1518" cy="34" r="2.4" fill="#fff" opacity="0.88"/><circle cx="255" cy="185" r="1.0" fill="#fff" opacity="0.40"/><circle cx="592" cy="336" r="1.7" fill="#fff" opacity="0.52"/><circle cx="929" cy="487" r="2.4" fill="#fff" opacity="0.64"/><circle cx="1266" cy="118" r="1.0" fill="#fff" opacity="0.76"/><circle cx="3" cy="269" r="1.7" fill="#fff" opacity="0.88"/><circle cx="340" cy="420" r="2.4" fill="#fff" opacity="0.40"/><circle cx="677" cy="51" r="1.0" fill="#fff" opacity="0.52"/><circle cx="1014" cy="202" r="1.7" fill="#fff" opacity="0.64"/><circle cx="1351" cy="353" r="2.4" fill="#fff" opacity="0.76"/><circle cx="88" cy="504" r="1.0" fill="#fff" opacity="0.88"/><circle cx="425" cy="135" r="1.7" fill="#fff" opacity="0.40"/><circle cx="762" cy="286" r="2.4" fill="#fff" opacity="0.52"/><circle cx="1099" cy="437" r="1.0" fill="#fff" opacity="0.64"/><circle cx="1436" cy="68" r="1.7" fill="#fff" opacity="0.76"/><circle cx="173" cy="219" r="2.4" fill="#fff" opacity="0.88"/><circle cx="510" cy="370" r="1.0" fill="#fff" opacity="0.40"/><circle cx="847" cy="1" r="1.7" fill="#fff" opacity="0.52"/><circle cx="1184" cy="152" r="2.4" fill="#fff" opacity="0.64"/><circle cx="1521" cy="303" r="1.0" fill="#fff" opacity="0.76"/><circle cx="258" cy="454" r="1.7" fill="#fff" opacity="0.88"/><circle cx="595" cy="85" r="2.4" fill="#fff" opacity="0.40"/><circle cx="932" cy="236" r="1.0" fill="#fff" opacity="0.52"/><circle cx="1269" cy="387" r="1.7" fill="#fff" opacity="0.64"/><circle cx="6" cy="18" r="2.4" fill="#fff" opacity="0.76"/><circle cx="343" cy="169" r="1.0" fill="#fff" opacity="0.88"/><circle cx="680" cy="320" r="1.7" fill="#fff" opacity="0.40"/><circle cx="1017" cy="471" r="2.4" fill="#fff" opacity="0.52"/><circle cx="1354" cy="102" r="1.0" fill="#fff" opacity="0.64"/><circle cx="91" cy="253" r="1.7" fill="#fff" opacity="0.76"/><circle cx="428" cy="404" r="2.4" fill="#fff" opacity="0.88"/><circle cx="765" cy="35" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1102" cy="186" r="1.7" fill="#fff" opacity="0.52"/><circle cx="1439" cy="337" r="2.4" fill="#fff" opacity="0.64"/><circle cx="176" cy="488" r="1.0" fill="#fff" opacity="0.76"/><circle cx="513" cy="119" r="1.7" fill="#fff" opacity="0.88"/><circle cx="850" cy="270" r="2.4" fill="#fff" opacity="0.40"/><circle cx="1187" cy="421" r="1.0" fill="#fff" opacity="0.52"/><circle cx="1524" cy="52" r="1.7" fill="#fff" opacity="0.64"/><circle cx="261" cy="203" r="2.4" fill="#fff" opacity="0.76"/><circle cx="598" cy="354" r="1.0" fill="#fff" opacity="0.88"/><circle cx="935" cy="505" r="1.7" fill="#fff" opacity="0.40"/><circle cx="1272" cy="136" r="2.4" fill="#fff" opacity="0.52"/><circle cx="9" cy="287" r="1.0" fill="#fff" opacity="0.64"/><circle cx="346" cy="438" r="1.7" fill="#fff" opacity="0.76"/><circle cx="683" cy="69" r="2.4" fill="#fff" opacity="0.88"/><circle cx="1020" cy="220" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1357" cy="371" r="1.7" fill="#fff" opacity="0.52"/><circle cx="94" cy="2" r="2.4" fill="#fff" opacity="0.64"/><circle cx="431" cy="153" r="1.0" fill="#fff" opacity="0.76"/><circle cx="768" cy="304" r="1.7" fill="#fff" opacity="0.88"/><circle cx="1105" cy="455" r="2.4" fill="#fff" opacity="0.40"/><circle cx="1442" cy="86" r="1.0" fill="#fff" opacity="0.52"/><circle cx="179" cy="237" r="1.7" fill="#fff" opacity="0.64"/><circle cx="516" cy="388" r="2.4" fill="#fff" opacity="0.76"/><circle cx="853" cy="19" r="1.0" fill="#fff" opacity="0.88"/><circle cx="1180" cy="190" r="54" fill="#fff3c4"/><circle cx="1180" cy="190" r="90" fill="#fff3c4" opacity=".12"/><g class="slg"><path d="M0 0q8-14 30-14h20l-6 14q-10 8-44 0z" fill="#e0334d"/><circle cx="30" cy="-20" r="7" fill="#e0334d"/><rect x="-14" y="2" width="64" height="4" fill="#ffd45e"/><path d="M52-4l28-4" stroke="#8a4a38" stroke-width="2"/><ellipse cx="90" cy="-10" rx="12" ry="6" fill="#8a4a38"/><ellipse cx="118" cy="-12" rx="12" ry="6" fill="#8a4a38"/></g></svg></div>
+    <div class="cam-l" data-d="0.4"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 640Q300 560 600 620T1200 600T1600 630V900H0Z" fill="#4b3d99"/><g transform="translate(60 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(210 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(360 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(510 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(660 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(810 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(960 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1110 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1260 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1410 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1560 610) scale(0.55)" fill="#2d2670"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g></svg></div>
+    <div class="cam-l" data-d="0.7"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 700Q250 630 520 690T1050 670T1600 700V900H0Z" fill="#d9e3ff"/><g transform="translate(90 702) scale(0.8)" fill="#1e1a57"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(260 690) scale(0.8)" fill="#1e1a57"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(420 690) scale(0.8)" fill="#1e1a57"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1150 702) scale(0.8)" fill="#1e1a57"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1330 702) scale(0.8)" fill="#1e1a57"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1500 690) scale(0.8)" fill="#1e1a57"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g></svg></div>
+    <div class="cam-l" data-d="1"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 760Q400 700 800 740T1600 730V900H0Z" fill="#f1f5ff"/><g transform="translate(520 735) scale(1.1)" fill="#17134a"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1090 740) scale(1.2)" fill="#17134a"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g><rect x="690" y="610" width="220" height="140" rx="6" fill="#7a3b4f"/><path d="M670 614 800 520 930 614Z" fill="#e8f0ff"/><path d="M670 614 800 520 930 614" fill="none" stroke="#c9d6f5" stroke-width="6"/><rect x="740" y="672" width="40" height="78" rx="4" fill="#3a1d33"/><rect x="835" y="646" width="52" height="46" rx="5" fill="#ffd45e" id="camWin"/><g class="sil"><circle cx="849" cy="676" r="6" fill="#7a3b4f"/><circle cx="873" cy="672" r="6" fill="#7a3b4f" style="animation-delay:.3s"/></g><path d="M861 646v46M835 669h52" stroke="#a5532f" stroke-width="3"/><rect x="718" y="540" width="26" height="46" fill="#5b2a3b"/></g><g class="smoke"><circle cx="731" cy="520" r="10"/><circle cx="731" cy="520" r="10" style="animation-delay:.9s"/><circle cx="731" cy="520" r="10" style="animation-delay:1.8s"/></g><path d="M672 614 800 522 928 614" fill="none" stroke="#ffd45e" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" class="roofl"/><circle cx="780" cy="548" r="5" class="tw" fill="#ffd45e"/><circle cx="814" cy="548" r="5" class="tw" style="animation-delay:.3s" fill="#ff5d8f"/><circle cx="850" cy="566" r="5" class="tw" style="animation-delay:.6s" fill="#5fe0b7"/><circle cx="886" cy="590" r="5" class="tw" style="animation-delay:.2s" fill="#7cc8ff"/><circle cx="740" cy="578" r="5" class="tw" style="animation-delay:.5s" fill="#ff8f6b"/><circle cx="760" cy="712" r="22" fill="none" stroke="#1f8a52" stroke-width="8"/><circle cx="760" cy="690" r="4" fill="#e0334d"/><g class="sman"><circle cx="1000" cy="722" r="24" fill="#fff"/><circle cx="1000" cy="690" r="17" fill="#fff"/><circle cx="995" cy="687" r="2.5" fill="#2a1f63"/><circle cx="1005" cy="687" r="2.5" fill="#2a1f63"/><path d="M1000 692l12 3-12 3z" fill="#ff9a3c"/><rect x="988" y="662" width="24" height="6" fill="#2a1f63"/><rect x="992" y="646" width="16" height="18" fill="#2a1f63"/></g></svg></div>
+    <div class="cam-l" data-d="1.45"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(60 830) scale(2.4)" fill="#0d0a30"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1540 840) scale(2.7)" fill="#0d0a30"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(300 880) scale(1.6)" fill="#0d0a30"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><g transform="translate(1320 885) scale(1.7)" fill="#0d0a30"><path d="M0-120 40-50H18L56 0H22L66 60H-66L-22 0H-56L-18-50H-40Z"/><rect x="-8" y="60" width="16" height="30"/></g><path d="M0 840Q300 800 700 830T1600 820V900H0Z" fill="#fff"/></svg></div>
+  </div>
+  <div class="cam-in" id="camIn"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="cgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b5b"/><stop offset="1" stop-color="#4a2350"/></linearGradient><radialGradient id="cgL" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#cgW)"/><rect y="800" width="1600" height="100" fill="#5a3320"/><rect y="800" width="1600" height="8" fill="#7a4b2e"/>
+<g><rect x="1330" y="330" width="190" height="250" rx="10" fill="#17134a"/><rect x="1340" y="340" width="82" height="230" fill="#2b1f6e"/><rect x="1428" y="340" width="82" height="230" fill="#2b1f6e"/><circle cx="1380" cy="400" r="3" fill="#fff"/><circle cx="1470" cy="450" r="3" fill="#fff"/><circle cx="1400" cy="500" r="3" fill="#fff"/><rect x="1320" y="320" width="210" height="14" fill="#8a4a38"/><path d="M1318 332q16 120-4 240h60q-14-120 0-240z" fill="#c9374f"/><path d="M1532 332q-16 120 4 240h-60q14-120 0-240z" fill="#c9374f"/></g><g><rect x="90" y="470" width="320" height="340" rx="10" fill="#8a4a38"/><rect x="60" y="440" width="380" height="36" rx="8" fill="#5b2f26"/><rect x="150" y="560" width="200" height="250" rx="12" fill="#1a0f1f"/><g class="flame"><path d="M250 800Q190 730 232 660Q238 700 262 690Q250 640 285 600Q320 700 300 740Q320 770 250 800Z" fill="#ff8f3a"/><path d="M250 800Q222 760 246 720Q262 748 278 740Q290 780 250 800Z" fill="#ffd45e"/></g><path d="M130 476v70l22 8v-78Z" fill="#e0334d"/><rect x="126" y="470" width="30" height="16" fill="#fff"/><path d="M200 476v70l22 8v-78Z" fill="#2fa36b"/><rect x="196" y="470" width="30" height="16" fill="#fff"/><path d="M270 476v70l22 8v-78Z" fill="#4b8cf0"/><rect x="266" y="470" width="30" height="16" fill="#fff"/><path d="M340 476v70l22 8v-78Z" fill="#ffd45e"/><rect x="336" y="470" width="30" height="16" fill="#fff"/></g><g><circle cx="800" cy="350" r="62" fill="none" stroke="#1f8a52" stroke-width="26"/><circle cx="862" cy="350" r="7" fill="#e0334d"/><circle cx="831" cy="404" r="7" fill="#e0334d"/><circle cx="769" cy="404" r="7" fill="#e0334d"/><circle cx="738" cy="350" r="7" fill="#e0334d"/><circle cx="769" cy="296" r="7" fill="#e0334d"/><circle cx="831" cy="296" r="7" fill="#e0334d"/><path d="M780 410l20 14 20-14-8 36h-24z" fill="#e0334d"/></g><g><path d="M1150 360L1020 510H1280Z" fill="#1f8a52"/><path d="M1150 450L980 600H1320Z" fill="#1b7a48"/><path d="M1150 545L940 695H1360Z" fill="#176a3e"/><path d="M1150 650L900 800H1400Z" fill="#135c36"/><rect x="1130" y="790" width="40" height="40" fill="#6b3f26"/><circle class="tw" style="animation-delay:0.98s" cx="1102" cy="530" r="6.2" fill="#ff8f6b"/><circle class="tw" style="animation-delay:1.36s" cx="1156" cy="445" r="6.6" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.14s" cx="1076" cy="570" r="7.3" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.94s" cx="1128" cy="456" r="8.8" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.33s" cx="1052" cy="627" r="7.7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.18s" cx="1104" cy="517" r="6.9" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.28s" cx="1155" cy="448" r="6.3" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.74s" cx="1175" cy="619" r="7.6" fill="#7cc8ff"/><circle class="tw" style="animation-delay:0.54s" cx="1227" cy="582" r="6.7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.86s" cx="1085" cy="669" r="7.6" fill="#7cc8ff"/><circle class="tw" style="animation-delay:1.47s" cx="1095" cy="680" r="6.4" fill="#fff"/><circle class="tw" style="animation-delay:1.40s" cx="1136" cy="471" r="7.3" fill="#ff5d8f"/><circle class="tw" style="animation-delay:1.31s" cx="1170" cy="693" r="6.9" fill="#7cc8ff"/><circle class="tw" style="animation-delay:0.68s" cx="1168" cy="630" r="8.5" fill="#7cc8ff"/><circle class="tw" style="animation-delay:0.09s" cx="1180" cy="585" r="8.1" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.43s" cx="1260" cy="777" r="7.2" fill="#7cc8ff"/><circle class="tw" style="animation-delay:0.25s" cx="1148" cy="418" r="6.4" fill="#ff5d8f"/><circle class="tw" style="animation-delay:1.11s" cx="1127" cy="491" r="7.2" fill="#fff"/><circle class="tw" style="animation-delay:0.82s" cx="1147" cy="440" r="8.7" fill="#fff"/><circle class="tw" style="animation-delay:0.62s" cx="1083" cy="730" r="7.1" fill="#fff"/><circle class="tw" style="animation-delay:0.26s" cx="1035" cy="764" r="6.7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.27s" cx="1165" cy="414" r="6.8" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.85s" cx="1128" cy="565" r="8.9" fill="#ff8f6b"/><circle class="tw" style="animation-delay:1.11s" cx="1201" cy="762" r="7.4" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.16s" cx="1134" cy="555" r="7.9" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.66s" cx="1198" cy="481" r="6.3" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.23s" cx="1122" cy="429" r="6.3" fill="#7cc8ff"/><circle class="tw" style="animation-delay:0.31s" cx="1053" cy="637" r="7.1" fill="#7cc8ff"/><circle class="tw" style="animation-delay:0.71s" cx="1184" cy="764" r="6.3" fill="#fff"/><circle class="tw" style="animation-delay:0.73s" cx="1138" cy="777" r="6.3" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.72s" cx="1214" cy="687" r="8.1" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.79s" cx="1172" cy="419" r="6.4" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.45s" cx="1232" cy="748" r="7.9" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.55s" cx="1090" cy="668" r="6.5" fill="#ffd45e"/><path class="starg" d="M1150 300l14 36 38 3-30 24 10 38-32-21-32 21 10-38-30-24 38-3z" fill="#ffd45e"/></g><g><rect x="900" y="790" width="90" height="70" rx="6" fill="#e0334d"/><rect x="939.0" y="790" width="12" height="70" fill="#ffd45e"/><rect x="900" y="819.0" width="90" height="12" fill="#ffd45e"/><circle cx="945.0" cy="784" r="10" fill="#ffd45e"/></g><g><rect x="990" y="800" width="110" height="60" rx="6" fill="#4b8cf0"/><rect x="1039.0" y="800" width="12" height="60" fill="#fff"/><rect x="990" y="824.0" width="110" height="12" fill="#fff"/><circle cx="1045.0" cy="794" r="10" fill="#fff"/></g><g><rect x="1260" y="800" width="100" height="80" rx="6" fill="#2fa36b"/><rect x="1304.0" y="800" width="12" height="80" fill="#ff5d8f"/><rect x="1260" y="834.0" width="100" height="12" fill="#ff5d8f"/><circle cx="1310.0" cy="794" r="10" fill="#ff5d8f"/></g><g><rect x="1360" y="812" width="80" height="60" rx="6" fill="#c9a8ff"/><rect x="1394.0" y="812" width="12" height="60" fill="#ffd45e"/><rect x="1360" y="836.0" width="80" height="12" fill="#ffd45e"/><circle cx="1400.0" cy="806" r="10" fill="#ffd45e"/></g><g><rect x="1020" y="760" width="60" height="50" rx="6" fill="#ffd45e"/><rect x="1044.0" y="760" width="12" height="50" fill="#e0334d"/><rect x="1020" y="779.0" width="60" height="12" fill="#e0334d"/><circle cx="1050.0" cy="754" r="10" fill="#e0334d"/></g><circle class="tw" style="animation-delay:0.0s" cx="40" cy="70" r="7" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.25s" cx="101" cy="74" r="7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.5s" cx="162" cy="78" r="7" fill="#5fe0b7"/><circle class="tw" style="animation-delay:0.75s" cx="222" cy="81" r="7" fill="#7cc8ff"/><circle class="tw" style="animation-delay:1.0s" cx="283" cy="84" r="7" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.0s" cx="344" cy="87" r="7" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.25s" cx="405" cy="89" r="7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.5s" cx="466" cy="91" r="7" fill="#5fe0b7"/><circle class="tw" style="animation-delay:0.75s" cx="526" cy="93" r="7" fill="#7cc8ff"/><circle class="tw" style="animation-delay:1.0s" cx="587" cy="94" r="7" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.0s" cx="648" cy="95" r="7" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.25s" cx="709" cy="96" r="7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.5s" cx="770" cy="96" r="7" fill="#5fe0b7"/><circle class="tw" style="animation-delay:0.75s" cx="830" cy="96" r="7" fill="#7cc8ff"/><circle class="tw" style="animation-delay:1.0s" cx="891" cy="96" r="7" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.0s" cx="952" cy="95" r="7" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.25s" cx="1013" cy="94" r="7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.5s" cx="1074" cy="93" r="7" fill="#5fe0b7"/><circle class="tw" style="animation-delay:0.75s" cx="1134" cy="91" r="7" fill="#7cc8ff"/><circle class="tw" style="animation-delay:1.0s" cx="1195" cy="89" r="7" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.0s" cx="1256" cy="87" r="7" fill="#ff5d8f"/><circle class="tw" style="animation-delay:0.25s" cx="1317" cy="84" r="7" fill="#ffd45e"/><circle class="tw" style="animation-delay:0.5s" cx="1378" cy="81" r="7" fill="#5fe0b7"/><circle class="tw" style="animation-delay:0.75s" cx="1438" cy="78" r="7" fill="#7cc8ff"/><circle class="tw" style="animation-delay:1.0s" cx="1499" cy="74" r="7" fill="#ff8f6b"/><circle class="tw" style="animation-delay:0.0s" cx="1560" cy="70" r="7" fill="#ff5d8f"/><path d="M310 160Q800 250 1290 160" stroke="#6b4a2b" stroke-width="3" fill="none"/><g class="flg" style="animation-delay:0.0s"><path d="M310 160.0h60l-30 76z" fill="#e0334d"/><text x="340" y="196.0" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">M</text></g><g class="flg" style="animation-delay:0.12s"><path d="M380 168.5207100591716h60l-30 76z" fill="#ffd45e"/><text x="410" y="204.5207100591716" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">E</text></g><g class="flg" style="animation-delay:0.24s"><path d="M450 175.62130177514794h60l-30 76z" fill="#2fa36b"/><text x="480" y="211.62130177514794" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">R</text></g><g class="flg" style="animation-delay:0.36s"><path d="M520 181.301775147929h60l-30 76z" fill="#4b8cf0"/><text x="550" y="217.301775147929" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">R</text></g><g class="flg" style="animation-delay:0.48s"><path d="M590 185.5621301775148h60l-30 76z" fill="#e0334d"/><text x="620" y="221.5621301775148" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">Y</text></g><g class="flg" style="animation-delay:0.6s"><path d="M660 188.40236686390534h60l-30 76z" fill="#ffd45e"/><text x="690" y="224.40236686390534" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">C</text></g><g class="flg" style="animation-delay:0.72s"><path d="M730 189.82248520710058h60l-30 76z" fill="#2fa36b"/><text x="760" y="225.82248520710058" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">H</text></g><g class="flg" style="animation-delay:0.84s"><path d="M800 189.82248520710058h60l-30 76z" fill="#4b8cf0"/><text x="830" y="225.82248520710058" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">R</text></g><g class="flg" style="animation-delay:0.96s"><path d="M870 188.4023668639053h60l-30 76z" fill="#e0334d"/><text x="900" y="224.4023668639053" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">I</text></g><g class="flg" style="animation-delay:1.08s"><path d="M940 185.5621301775148h60l-30 76z" fill="#ffd45e"/><text x="970" y="221.5621301775148" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">S</text></g><g class="flg" style="animation-delay:1.2s"><path d="M1010 181.301775147929h60l-30 76z" fill="#2fa36b"/><text x="1040" y="217.301775147929" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">T</text></g><g class="flg" style="animation-delay:1.3199999999999998s"><path d="M1080 175.62130177514794h60l-30 76z" fill="#4b8cf0"/><text x="1110" y="211.62130177514794" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">M</text></g><g class="flg" style="animation-delay:1.44s"><path d="M1150 168.5207100591716h60l-30 76z" fill="#e0334d"/><text x="1180" y="204.5207100591716" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">A</text></g><g class="flg" style="animation-delay:1.56s"><path d="M1220 160.0h60l-30 76z" fill="#ffd45e"/><text x="1250" y="196.0" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="#fff">S</text></g>
+<ellipse cx="800" cy="600" rx="800" ry="420" fill="url(#cgL)"/>
+<g transform="translate(470 790) scale(1.75)"><g class="bn" style="animation-delay:0s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#3b3b6b"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#3b3b6b"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#2f8f6b"/>
+<g class="arm l" style="animation-delay:0s"><path d="M-21-58 -47-102" stroke="#2f8f6b" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#f3b98d"/></g>
+<g class="arm r" style="animation-delay:0.2s"><path d="M21-58 47-102" stroke="#2f8f6b" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#f3b98d"/></g>
+<circle cx="0" cy="-98" r="27" fill="#f3b98d"/><path d="M-27-104Q-26-134 0-134T27-104Q14-118-27-104Z" fill="#f2f2f7"/><path d="M-20-82Q0-62 20-82Q0-70-20-82Z" fill="#f2f2f7"/><path d="M-28-122Q-8-164 30-136L24-120Z" fill="#e0334d"/><rect x="-30" y="-126" width="62" height="12" rx="6" fill="#fff"/><circle cx="32" cy="-136" r="8" fill="#fff"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(600 800) scale(1.7)"><g class="bn" style="animation-delay:0.15s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#4a3f8a"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#4a3f8a"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#c9374f"/>
+<g class="arm l" style="animation-delay:0.15s"><path d="M-21-58 -47-102" stroke="#c9374f" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#ffd9b8"/></g>
+<g class="arm r" style="animation-delay:0.35s"><path d="M21-58 47-102" stroke="#c9374f" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#ffd9b8"/></g>
+<circle cx="0" cy="-98" r="27" fill="#ffd9b8"/><circle cx="0" cy="-140" r="12" fill="#c9a8ff"/><path d="M-27-104Q-26-134 0-134T27-104Q14-120-27-104Z" fill="#c9a8ff"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(735 792) scale(1.85)"><g class="bn" style="animation-delay:0.3s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#2a2a55"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#2a2a55"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#3d6fd1"/>
+<g class="arm l" style="animation-delay:0.3s"><path d="M-21-58 -47-102" stroke="#3d6fd1" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#c98a5e"/></g>
+<g class="arm r" style="animation-delay:0.5s"><path d="M21-58 47-102" stroke="#3d6fd1" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#c98a5e"/></g>
+<circle cx="0" cy="-98" r="27" fill="#c98a5e"/><path d="M-27-104Q-26-134 0-134T27-104Q14-120-27-104Z" fill="#2a1f1f"/><path d="M-28-122Q-8-164 30-136L24-120Z" fill="#e0334d"/><rect x="-30" y="-126" width="62" height="12" rx="6" fill="#fff"/><circle cx="32" cy="-136" r="8" fill="#fff"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(880 798) scale(1.75)"><g class="bn" style="animation-delay:0.1s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#3b3b6b"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#3b3b6b"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#e8a13a"/>
+<g class="arm l" style="animation-delay:0.1s"><path d="M-21-58 -47-102" stroke="#e8a13a" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#ffd9b8"/></g>
+<g class="arm r" style="animation-delay:0.30000000000000004s"><path d="M21-58 47-102" stroke="#e8a13a" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#ffd9b8"/></g>
+<circle cx="0" cy="-98" r="27" fill="#ffd9b8"/><path d="M-29-100Q-30-136 0-136T29-100V-70H18V-100Q0-118-18-100V-70H-29Z" fill="#8a4b2b"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(540 862) scale(1.25)"><g class="bn" style="animation-delay:0.25s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#4a3f8a"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#4a3f8a"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#ff7aa8"/>
+<g class="arm l" style="animation-delay:0.25s"><path d="M-21-58 -47-102" stroke="#ff7aa8" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#8d5a3b"/></g>
+<g class="arm r" style="animation-delay:0.45s"><path d="M21-58 47-102" stroke="#ff7aa8" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#8d5a3b"/></g>
+<circle cx="0" cy="-98" r="27" fill="#8d5a3b"/><path d="M-27-104Q-26-134 0-134T27-104Q14-120-27-104Z" fill="#1c1414"/><path d="M-28-122Q-8-164 30-136L24-120Z" fill="#e0334d"/><rect x="-30" y="-126" width="62" height="12" rx="6" fill="#fff"/><circle cx="32" cy="-136" r="8" fill="#fff"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(690 874) scale(1.15)"><g class="bn" style="animation-delay:0.4s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#2a2a55"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#2a2a55"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#5fe0b7"/>
+<g class="arm l" style="animation-delay:0.4s"><path d="M-21-58 -47-102" stroke="#5fe0b7" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#ffd9b8"/></g>
+<g class="arm r" style="animation-delay:0.6000000000000001s"><path d="M21-58 47-102" stroke="#5fe0b7" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#ffd9b8"/></g>
+<circle cx="0" cy="-98" r="27" fill="#ffd9b8"/><path d="M-29-100Q-30-136 0-136T29-100V-70H18V-100Q0-118-18-100V-70H-29Z" fill="#d9a441"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(820 870) scale(1.2)"><g class="bn" style="animation-delay:0.05s">
+<rect x="-17" y="-6" width="14" height="56" rx="6" fill="#3b3b6b"/><rect x="3" y="-6" width="14" height="56" rx="6" fill="#3b3b6b"/>
+<rect x="-25" y="-74" width="50" height="78" rx="18" fill="#7cc8ff"/>
+<g class="arm l" style="animation-delay:0.05s"><path d="M-21-58 -47-102" stroke="#7cc8ff" stroke-width="13" stroke-linecap="round"/><circle cx="-48" cy="-105" r="8" fill="#f3b98d"/></g>
+<g class="arm r" style="animation-delay:0.25s"><path d="M21-58 47-102" stroke="#7cc8ff" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="-105" r="8" fill="#f3b98d"/></g>
+<circle cx="0" cy="-98" r="27" fill="#f3b98d"/><path d="M-27-104Q-26-134 0-134T27-104Q14-120-27-104Z" fill="#5a3a22"/><path d="M-28-122Q-8-164 30-136L24-120Z" fill="#e0334d"/><rect x="-30" y="-126" width="62" height="12" rx="6" fill="#fff"/><circle cx="32" cy="-136" r="8" fill="#fff"/>
+<circle cx="-10" cy="-100" r="3" fill="#2a1f63"/><circle cx="10" cy="-100" r="3" fill="#2a1f63"/><circle cx="-16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><circle cx="16" cy="-90" r="5" fill="#ff8fa8" opacity=".6"/><path d="M-10-88Q0-76 10-88Z" fill="#7a1f3a"/>
+</g></g><g transform="translate(985 830)"><g class="bn" style="animation-delay:.2s"><ellipse cx="0" cy="0" rx="42" ry="26" fill="#d9a441"/><circle cx="38" cy="-18" r="22" fill="#d9a441"/><path d="M26-34l-6-22 20 10Z" fill="#a9751e"/><circle cx="46" cy="-22" r="3" fill="#2a1f63"/><circle cx="58" cy="-14" r="5" fill="#2a1f63"/><path d="M-40-4Q-64-30-56-44" stroke="#d9a441" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M28-36l36-8-4 14z" fill="#e0334d"/></g></g>
+<g class="bub" style="animation-delay:0.1s"><rect x="330" y="470" width="250" height="64" rx="32" fill="#fff"/><path d="M445.0 532l6 26 18-26z" fill="#fff"/><text x="455.0" y="512" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="26" fill="#2a1f63">Merry Christmas!</text></g><g class="bub" style="animation-delay:0.7s"><rect x="760" y="400" width="190" height="64" rx="32" fill="#ffd45e"/><path d="M845.0 462l6 26 18-26z" fill="#ffd45e"/><text x="855.0" y="442" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="26" fill="#2a1f63">Ho ho ho!</text></g><g class="bub" style="animation-delay:1.3s"><rect x="590" y="330" width="190" height="64" rx="32" fill="#ff8fa8"/><path d="M675.0 392l6 26 18-26z" fill="#ff8fa8"/><text x="685.0" y="372" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="26" fill="#fff">Love you!</text></g>
+</svg></div>
+  <canvas class="cam-snow" id="camSnow"></canvas>
+  <div class="cam-glow" id="camGlow"></div>
+  <div class="cam-grain"></div><div class="cam-vig"></div>
+  <div class="cam-bar t" id="camBarT"></div><div class="cam-bar b" id="camBarB"></div>
+  <p class="cam-title" id="camTitle">A little Christmas, just for you</p>
+  <p class="cam-skip">Tap to skip</p>
+  <div class="cam-black" id="camBlack"></div>
+</div>
+
+<!-- Opening -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="pn pt" aria-hidden="true"></div><div class="pn pb" aria-hidden="true"></div>
+  <canvas id="introCv" aria-hidden="true"></canvas>
+  <div class="intro-in">
+    <p class="i-eyebrow" id="iYear">Season's Greetings</p>
+    <div class="i-line" aria-hidden="true"></div>
+    <h2 id="introTitle" class="i-title" aria-label="Merry Christmas"><span class="i-row" id="iRow1"></span><span class="i-row" id="iRow2"></span></h2>
+    <p class="i-sub" id="iMsg"></p>
+    <p class="i-from" id="iFrom"></p>
+    <div class="i-load" id="iLoad" aria-hidden="true"><span class="i-bar"><i id="iBar"></i></span><b id="iPct">0</b></div>
+    <p class="i-hint" id="iHint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> Tap anywhere to begin with music</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js"></script>
+<script src="badges.js"></script>
+<script src="extras.js"></script>
+<script src="play.js"></script>
+<script src="games2.js"></script>
+<script src="selfie.js"></script>
+<script src="charquiz.js"></script>
+<script src="games3.js"></script>
+<script src="welcome.js"></script>
+<script src="ideas.js"></script>
+<script src="journey.js"></script>
+<script src="responsive.js"></script>
+<script src="visits.js"></script>
+<script src="scene.js"></script>
+<script>setTimeout(function(){if(!window.__introReady){var i=document.getElementById("intro");if(i)i.onclick=function(){document.documentElement.classList.remove("locked")}}},500)</script>
+</body>
+</html>
